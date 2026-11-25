@@ -19,7 +19,7 @@ while (!found && low <= high) {
         attempts++;
         high = guess - 1;
     } else {
-        console.log("Resposta inválida! Digite maior, menor ou acertou.");
+        console.log("Resposta inválida Digite maior, menor ou acertou.");
     }
 }
 
