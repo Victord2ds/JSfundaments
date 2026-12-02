@@ -13,9 +13,7 @@ function formatarDinheiro(valor) {
 }
 
 while (true) {
-    const resposta = prompt(
-        "Escolha um produto: A1 (Água), A2 (Refrigerante), B1 (Salgadinho), B2 (Chocolate). Digite sair para desligar."
-    );
+    const resposta = prompt("Escolha A1 (Água), A2 (Refrigerante), B1 (Salgadinho), B2 (Chocolate) ou sair:");
     const codigo = resposta === null ? "SAIR" : resposta.trim().toUpperCase();
 
     if (codigo === "SAIR") {
@@ -23,7 +21,6 @@ while (true) {
     }
 
     let produto;
-
     switch (codigo) {
         case "A1":
             produto = estoque.A1;
@@ -47,28 +44,20 @@ while (true) {
         continue;
     }
 
-    console.log(
-        produto.produto + ": " + formatarDinheiro(produto.preco) +
-        " | Estoque: " + produto.quantidade
-    );
+    console.log(produto.produto + ": " + formatarDinheiro(produto.preco) +
+        " | Estoque: " + produto.quantidade);
 
     let valorInserido = 0;
-
     while (valorInserido < produto.preco) {
-        const entrada = prompt(
-            "Insira dinheiro. Faltam " +
-            formatarDinheiro(produto.preco - valorInserido) +
-            "."
-        );
+        const entrada = prompt("Preço: " + formatarDinheiro(produto.preco) + ". Insira dinheiro:");
 
         if (entrada === null) {
             console.log("Compra cancelada.");
             console.log("Valor devolvido: " + formatarDinheiro(valorInserido));
-            valorInserido = 0;
             break;
         }
 
-        const valor = parseFloat(entrada.trim().replace(",", "."));
+        const valor = Number(entrada.trim().replace(",", "."));
 
         if (isNaN(valor) || !isFinite(valor) || valor <= 0) {
             console.log("Valor inválido. Insira um valor maior que zero.");
@@ -76,6 +65,10 @@ while (true) {
         }
 
         valorInserido += valor;
+        if (valorInserido < produto.preco) {
+            console.log("Dinheiro faltante: " +
+                formatarDinheiro(produto.preco - valorInserido));
+        }
     }
 
     if (valorInserido < produto.preco) {
